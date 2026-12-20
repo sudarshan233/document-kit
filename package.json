@@ -2,16 +2,29 @@
 	"name": "document-kit",
 	"version": "1.0.0",
 	"description": "",
-	"main": "index.js",
+	"main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "engines": {
+    "node": ">=24.22.3"
+  },
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
+		"check": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "node --test",
 		"prepare": "husky"
 	},
 	"lint-staged": {
-		"*.{ts,tsx}": [
-			"biome check --write --no-errors-on-unmatched"
-		],
-		"*.json": [
+		"*.{js,mjs,cjs,ts,tsx}": ["biome check --write --no-errors-on-unmatched"],
+		"*.json,jsonc": [
 			"biome format --write --no-errors-on-unmatched"
 		]
 	},
